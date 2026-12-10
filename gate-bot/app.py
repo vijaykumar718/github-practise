@@ -9,7 +9,6 @@ from whatsapp import send_whatsapp
 
 app = Flask(__name__)
 
-# --- Store last news so bot can explain it later ---
 LAST_NEWS_FILE = "last_news.json"
 
 def save_last_news(items):
@@ -25,7 +24,6 @@ def load_last_news():
     except:
         return []
 
-# --- Daily 7 AM Job ---
 def daily_job():
     print("Running daily news job...")
     news_items = get_latest_news(limit=DAILY_NEWS_COUNT)
@@ -45,13 +43,12 @@ def daily_job():
     print("Daily news job complete.")
 
 def scheduler_loop():
-    schedule.every().day.at("07:00").do(daily_job)
-    print("Scheduler started for 07:00")
+    schedule.every().day.at("01:30").do(daily_job)
+    print("Scheduler started for 01:30")
     while True:
         schedule.run_pending()
         time.sleep(30)
 
-# --- Webhook ---
 @app.route("/", methods=["GET"])
 def health():
     return jsonify({"status": "ok", "service": "gate-bot"}), 200
@@ -79,39 +76,24 @@ def receive_webhook():
             text = message.get("text", {}).get("body", "")
             if text:
                 print(f"Received from {sender}: {text}")
-                # Pass last news so it can explain "2nd news"
                 reply = answer_question(text, last_news=load_last_news())
                 send_whatsapp(reply, recipient=sender)
     except Exception as e:
         print("Webhook error:", e)
     return jsonify({"status": "received"}), 200
 
-# Start scheduler in background thread
-threading.Thread(target=scheduler_loop, daemon=True).start()
-
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5000))
-    @app.route('/daily', methods=['GET'])
+@app.route('/daily', methods=['GET'])
 def daily_trigger():
     if request.args.get('key') != 'gate123':
         return "Unauthorized", 403
     try:
-        from fetcher import get_latest_news, get_youtube_updates
-        from brain import summarize
-        from whatsapp import send_whatsapp
-        import time
-        all_news = []
-        all_news += get_latest_news()
-        all_news += get_youtube_updates()
-        all_news = all_news[:5]
-        if not all_news:
-            send_whatsapp("Good Morning! No new GATE updates in last 24 hours. Keep revising!")
-            return "No news", 200
-        for item in all_news:
-            msg = summarize(item)
-            send_whatsapp(msg)
-            time.sleep(5)
+        daily_job()
         return "Sent updates", 200
     except Exception as e:
         return f"Error: {e}", 500
-app.run(host="0.0.0.0", port=port)
+
+threading.Thread(target=scheduler_loop, daemon=True).start()
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
