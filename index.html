@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Café Aroma — a cozy neighborhood café serving handcrafted coffee, fresh pastries, and warm moments. Visit us for your daily ritual.">
+  <title>Café Aroma | Handcrafted Coffee & Fresh Bites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brown: #5C3A2E;
+      --brown-dark: #3E2720;
+      --brown-light: #8B5E4A;
+      --cream: #FAF6F1;
+      --cream-dark: #F0E8DE;
+      --accent: #C89B6D;
+      --accent-soft: #E6D2BE;
+      --text: #3A2E2A;
+      --text-muted: #6F625C;
+      --white: #FFFFFF;
+      --shadow: 0 10px 30px rgba(62, 39, 32, 0.08);
+      --radius: 14px;
+      --transition: 0.3s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(250, 246, 241, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(92, 58, 46, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 4px 20px rgba(62, 39, 32, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 24px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--brown);
+      color: var(--cream);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--brown);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--brown);
+      color: var(--cream) !important;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 500;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--brown-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      margin-right: -8px;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--brown-dark);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 120px 0 80px;
+      background: #2a1a14;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.55) saturate(0.85);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        rgba(42, 26, 20, 0.78) 0%,
+        rgba(42, 26, 20, 0.55) 45%,
+        rgba(42, 26, 20, 0.25) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      color: var(--cream);
+      padding-top: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #E8D5C0;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 36px;
+      height: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 .accent {
+      color: #E8C9A8;
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #EDE3D8;
+      max-width: 540px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 32px;
+      border-radius: 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #2E1C14;
+    }
+
+    .btn-primary:hover {
+      background: #D9AE82;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200, 155, 109, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1.5px solid rgba(250, 246, 241, 0.55);
+    }
+
+    .btn-outline:hover {
+      background: rgba(250, 246, 241, 0.1);
+      border-color: var(--cream);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(250, 246, 241, 0.2);
+      flex-wrap: wrap;
+    }
+
+    .stat-item .stat-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #F2DFC9;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-item .stat-label {
+      font-size: 0.82rem;
+      color: #D9CABB;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Section shared */
+    section {
+      padding: 96px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 56px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--brown-light);
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      color: var(--brown-dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 3px;
+      margin: 20px auto 0;
+    }
+
+    /* Features strip */
+    .features {
+      padding: 48px 0;
+      background: var(--white);
+      border-bottom: 1px solid rgba(92, 58, 46, 0.06);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .feature-item {
+      padding: 10px;
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      background: var(--cream);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brown);
+    }
+
+    .feature-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .feature-item h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 6px;
+    }
+
+    .feature-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Menu */
+    .menu {
+      background: var(--cream);
+    }
+
+    .menu-filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 10px 24px;
+      border-radius: 30px;
+      border: 1px solid #DDD0C2;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--brown-light);
+      color: var(--brown);
+    }
+
+    .filter-btn.active {
+      background: var(--brown);
+      color: var(--cream);
+      border-color: var(--brown);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(62, 39, 32, 0.05);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .menu-card-img {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+    }
+
+    .menu-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .menu-card:hover .menu-card-img img {
+      transform: scale(1.04);
+    }
+
+    .menu-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--brown);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .menu-card-body {
+      padding: 22px 22px 24px;
+    }
+
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .menu-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--brown-dark);
+      line-height: 1.3;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brown-light);
+      white-space: nowrap;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .menu-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .menu-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #8A7D76;
+      font-weight: 500;
+    }
+
+    .menu-meta .dot {
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .menu-note {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* About */
+    .about {
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-images {
+      position: relative;
+      padding: 20px;
+    }
+
+    .about-img-main {
+      width: 85%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 180px 180px 16px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-img-small {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 46%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 8px solid var(--white);
+      box-shadow: 0 12px 30px rgba(62, 39, 32, 0.15);
+    }
+
+    .about-experience {
+      position: absolute;
+      left: 0;
+      bottom: 40px;
+      background: var(--brown);
+      color: var(--cream);
+      padding: 22px 28px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(62, 39, 32, 0.2);
+    }
+
+    .about-experience .years {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      display: block;
+      color: #F2DCC8;
+    }
+
+    .about-experience .years-label {
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      display: block;
+      color: #E8D8C8;
+    }
+
+    .about-content .section-tag {
+      display: inline-block;
+    }
+
+    .about-content h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      color: var(--brown-dark);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .about-content .lead {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    .about-points {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 24px;
+      margin-bottom: 32px;
+    }
+
+    .about-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      background: var(--accent-soft);
+      color: var(--brown);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .check-icon svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .signature {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .signature-line {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .signature-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--brown);
+      font-style: italic;
+    }
+
+    /* Quote banner */
+    .quote-banner {
+      padding: 72px 0;
+      background: var(--brown-dark);
+      color: var(--cream);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1600&q=60') center/cover no-repeat;
+      opacity: 0.12;
+    }
+
+    .quote-inner {
+      position: relative;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quote-mark {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .quote-banner blockquote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      line-height: 1.5;
+      color: #F5EDE4;
+      margin-bottom: 18px;
+    }
+
+    .quote-banner cite {
+      font-style: normal;
+      font-size: 0.9rem;
+      color: #D9CABB;
+      letter-spacing: 1px;
+    }
+
+    /* Contact */
+    .contact {
+      background: var(--cream);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+
+    .contact-info {
+      background: var(--brown-dark);
+      color: var(--cream);
+      padding: 44px 40px;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-info::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      border: 40px solid rgba(200, 155, 109, 0.12);
+      border-radius: 50%;
+    }
+
+    .contact-info h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.9rem;
+      margin-bottom: 14px;
+      color: #F6EDE3;
+    }
+
+    .contact-info > p {
+      color: #D9CABB;
+      line-height: 1.8;
+      margin-bottom: 32px;
+      max-width: 340px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .info-list li {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(200, 155, 109, 0.18);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #E8C9A8;
+      flex-shrink: 0;
+    }
+
+    .info-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .info-list .info-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #CBBBAA;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .info-list .info-value {
+      font-size: 0.96rem;
+      color: #F3EAE0;
+      line-height: 1.6;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .social-link {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 246, 241, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #E8D8C8;
+      transition: all var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--brown-dark);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .contact-form-wrap {
+      background: var(--white);
+      padding: 44px 40px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 20px rgba(62, 39, 32, 0.05);
+    }
+
+    .contact-form-wrap h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.7rem;
+      color: var(--brown-dark);
+      margin-bottom: 8px;
+    }
+
+    .contact-form-wrap .form-intro {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #FBF8F5;
+      border: 1px solid #E6DDD2;
+      border-radius: 10px;
+      transition: all var(--transition);
+      outline: none;
+      appearance: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #A89B93;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(200, 155, 109, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236F625C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .form-group select:invalid {
+      color: #A89B93;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px 32px;
+      background: var(--brown);
+      color: var(--cream);
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-top: 6px;
+    }
+
+    .btn-submit:hover {
+      background: var(--brown-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(62, 39, 32, 0.18);
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #EEF6EF;
+      color: #3E6B4A;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #2A1A14;
+      color: #D9CABB;
+      padding: 64px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(250, 246, 241, 0.1);
+    }
+
+    .footer-brand .logo {
+      color: #F5EDE4;
+      margin-bottom: 18px;
+      display: inline-flex;
+    }
+
+    .footer-brand .logo-mark {
+      background: var(--accent);
+      color: #2A1A14;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: #CBBBAA;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #F5EDE4;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: #CBBBAA;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: #F2DFC9;
+    }
+
+    .footer-hours li {
+      font-size: 0.88rem;
+      color: #CBBBAA;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(250, 246, 241, 0.08);
+    }
+
+    .footer-hours li:last-child {
+      border-bottom: none;
+    }
+
+    .footer-hours span {
+      color: #E8D8C8;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 0 32px;
+      font-size: 0.82rem;
+      color: #A99A8D;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-bottom-links a:hover {
+      color: #E8D8C8;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-grid {
+        gap: 40px;
+      }
+      .about-img-main {
+        height: 420px;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 5%;
+        right: 5%;
+        background: var(--white);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+        gap: 6px;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(62, 39, 32, 0.1);
+        border: 1px solid rgba(92, 58, 46, 0.06);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 4px;
+        display: block;
+      }
+
+      .nav-links a::after {
+        display: none;
+      }
+
+      .nav-cta {
+        text-align: center;
+        margin-top: 8px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-images {
+        max-width: 560px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 130px 0 72px;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .hero-stats {
+        gap: 24px;
+      }
+
+      .stat-item {
+        min-width: 80px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-card-img {
+        height: 220px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .contact-info,
+      .contact-form-wrap {
+        padding: 32px 24px;
+      }
+
+      .about-img-main {
+        width: 90%;
+        height: 360px;
+      }
+
+      .about-img-small {
+        width: 48%;
+        height: 200px;
+      }
+
+      .about-experience {
+        padding: 16px 20px;
+        bottom: 30px;
+      }
+
+      .about-points {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .feature-item p {
+        font-size: 0.8rem;
+      }
+
+      .about-images {
+        padding: 10px;
+        padding-bottom: 20px;
+      }
+
+      .about-img-main {
+        width: 100%;
+        height: 320px;
+        border-radius: 120px 120px 14px 14px;
+      }
+
+      .about-img-small {
+        width: 52%;
+        height: 170px;
+        right: -5px;
+      }
+
+      .about-experience {
+        left: -5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav">
+      <a href="#home" class="logo" aria-label="Café Aroma home">
+        <span class="logo-mark" aria-hidden="true">A</span>
+        <span>Café Aroma</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">Visit Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <img class="hero-bg" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=80" alt="Barista pouring latte art into a ceramic cup" fetchpriority="high" decoding="async">
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <p class="eyebrow">Welcome to Café Aroma</p>
+        <h1>Where every cup tells a <span class="accent">story.</span></h1>
+        <p>Handcrafted coffee, freshly baked pastries, and a cozy corner waiting just for you. Slow down, sip well, and feel at home.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Explore Our Menu</a>
+          <a href="#contact" class="btn btn-outline">Reserve a Table</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Arabica Beans</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">20+</span>
+            <span class="stat-label">Signature Drinks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">4.9&#9733;</span>
+            <span class="stat-label">Loved by Locals</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features strip -->
+  <div class="features" aria-label="Highlights">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          </div>
+          <h3>Artisan Coffee</h3>
+          <p>Ethically sourced beans, roasted to perfection.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C8 7 4 10.5 4 14.5a8 8 0 0 0 16 0C20 10.5 16 7 12 2Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
+          </div>
+          <h3>Fresh & Local</h3>
+          <p>Baked in-house daily with quality ingredients.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M3 9a2 2 0 1 0 4 0 2 2 0 1 0 4 0 2 2 0 1 0 4 0 2 2 0 1 0 4 0"/><path d="M5 22V11.85"/><path d="M19 22V11.85"/><path d="M9 22v-6h6v6"/></svg>
+          </div>
+          <h3>Cozy Space</h3>
+          <p>A warm corner to work, relax, or catch up.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+          </div>
+          <h3>Made with Love</h3>
+          <p>Every order crafted with care and a smile.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <section class="menu" id="menu" aria-labelledby="menu-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Menu</span>
+        <h2 id="menu-heading">Crafted for Your Cravings</h2>
+        <p>From bold espressos to sweet treats, discover the favorites our guests keep coming back for.</p>
+        <div class="divider"></div>
+      </div>
+
+      <div class="menu-filters" aria-label="Menu categories">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="coffee">Coffee</button>
+        <button class="filter-btn" data-filter="pastries">Pastries</button>
+        <button class="filter-btn" data-filter="brunch">Brunch</button>
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+        <!-- Card 1 -->
+        <article class="menu-card" data-category="coffee">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80" alt="Cappuccino with latte art in a white cup" loading="lazy">
+            <span class="menu-badge">Bestseller</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3>Classic Cappuccino</h3>
+              <span class="price">$4.50</span>
+            </div>
+            <p>Rich espresso balanced with velvety steamed milk and a cloud of silky foam.</p>
+            <div class="menu-meta"><span class="dot"></span> Hot / Iced</div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="menu-card" data-category="coffee">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80" alt="Iced caramel latte in a tall glass" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3>Caramel Latte</h3>
+              <span class="price">$5.50</span>
+            </div>
+            <p>Smooth espresso, creamy milk, and house-made caramel finished with a golden drizzle.</p>
+            <div class="menu-meta"><span class="dot"></span> Hot / Iced</div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="menu-card" data-category="coffee">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Freshly brewed black coffee in a cup" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3>Signature Cold Brew</h3>
+              <span class="price">$5.00</span>
+            </div>
+            <p>Slow-steeped for 16 hours for a smooth, bold, and refreshingly clean finish.</p>
+            <div class="menu-meta"><span class="dot"></span> Iced only</div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="menu-card" data-category="pastries">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Fresh golden butter croissants on a tray" loading="lazy">
+            <span class="menu-badge">Fresh Daily</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3>Butter Croissant</h3>
+              <span class="price">$3.75</span>
+            </div>
+            <p>Flaky, golden layers baked fresh every morning with premium French butter.</p>
+            <div class="menu-meta"><span class="dot"></span> Baked in-house</div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="menu-card" data-category="pastries">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" alt="Slice of chocolate cake on a plate" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3>Chocolate Delight Cake</h3>
+              <span class="price">$6.50</span>
+            </div>
+            <p>Decadent layers of moist chocolate sponge with rich ganache and a velvety finish.</p>
+            <div class="menu-meta"><span class="dot"></span> House favorite</div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="menu-card" data-category="brunch">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80" alt="Avocado toast with egg on a plate" loading="lazy">
+            <span class="menu-badge">Popular</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3>Avocado Toast</h3>
+              <span class="price">$9.50</span>
+            </div>
+            <p>Sourdough topped with smashed avocado, poached egg, chili flakes, and microgreens.</p>
+            <div class="menu-meta"><span class="dot"></span> Served all day</div>
+          </div>
+        </article>
+      </div>
+
+      <p class="menu-note">* Prices may vary. Ask about our seasonal specials and plant-based milk options.</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images">
+          <img class="about-img-main" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80" alt="Cozy café interior with warm lighting and wooden tables" loading="lazy">
+          <img class="about-img-small" src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=700&q=80" alt="Coffee beans and a fresh cup of coffee" loading="lazy">
+          <div class="about-experience">
+            <span class="years">12+</span>
+            <span class="years-label">Years of<br>Warmth</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-tag">Our Story</span>
+          <h2 id="about-heading">A cozy place brewed with passion</h2>
+          <p class="lead">Café Aroma began with a simple idea: great coffee should feel like coming home. What started as a small neighborhood corner has grown into a beloved gathering place for friends, dreamers, and coffee lovers.</p>
+          <p>We source our beans from sustainable farms, roast them with care, and serve every cup with intention. Whether you're here for your morning espresso, a quiet afternoon, or a sweet treat with someone special, there's always a seat waiting for you.</p>
+
+          <ul class="about-points">
+            <li>
+              <span class="check-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Ethically sourced beans</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Baked fresh every day</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Cozy, welcoming atmosphere</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Made by passionate baristas</span>
+            </li>
+          </ul>
+
+          <div class="signature">
+            <span class="signature-line" aria-hidden="true"></span>
+            <span class="signature-text">Brewed with love, served with care.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Banner -->
+  <div class="quote-banner" aria-label="Quote">
+    <div class="container">
+      <div class="quote-inner">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <blockquote>Life happens, coffee helps. Take a moment, savor the aroma, and let the day slow down.</blockquote>
+        <cite>&mdash; The Café Aroma Family</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get in Touch</span>
+        <h2 id="contact-heading">Come Say Hello</h2>
+        <p>Have a question, want to reserve a table, or just feel like saying hi? We'd love to hear from you.</p>
+        <div class="divider"></div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div>
+            <h3>Visit Our Café</h3>
+            <p>Drop by for a cup, stay for the comfort. We're always happy to welcome a familiar face and a new one.</p>
+
+            <ul class="info-list">
+              <li>
+                <span class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div>
+                  <span class="info-label">Address</span>
+                  <span class="info-value">123 Brew Street, Coffee Lane<br>New York, NY 10001</span>
+                </div>
+              </li>
+              <li>
+                <span class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <div>
+                  <span class="info-label">Opening Hours</span>
+                  <span class="info-value">Mon - Fri: 7:00 AM - 8:00 PM<br>Sat - Sun: 8:00 AM - 9:00 PM</span>
+                </div>
+              </li>
+              <li>
+                <span class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92Z"/></svg>
+                </span>
+                <div>
+                  <span class="info-label">Phone & Email</span>
+                  <span class="info-value">(555) 123-4567<br>hello@cafearoma.com</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="socials" aria-label="Social media">
+            <a class="social-link" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a class="social-link" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg>
+            </a>
+            <a class="social-link" href="https://www.x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <h3>Send a Message</h3>
+          <p class="form-intro">Fill out the form below and we'll get back to you as soon as possible.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number <span style="color:#A89B93; font-weight:400;">(optional)</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject" required>
+                  <option value="" disabled selected>Choose a topic</option>
+                  <option value="reservation">Table Reservation</option>
+                  <option value="order">Order Inquiry</option>
+                  <option value="catering">Catering & Events</option>
+                  <option value="feedback">Feedback</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Send Message</button>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo" aria-label="Café Aroma home">
+            <span class="logo-mark" aria-hidden="true">A</span>
+            <span>Café Aroma</span>
+          </a>
+          <p>Your neighborhood café for handcrafted coffee, fresh bakes, and warm conversations.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Opening Hours</h4>
+          <ul class="footer-links footer-hours">
+            <li>Monday - Friday <span>7AM - 8PM</span></li>
+            <li>Saturday <span>8AM - 9PM</span></li>
+            <li>Sunday <span>8AM - 9PM</span></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li>123 Brew Street, NY 10001</li>
+            <li><a href="tel:+15551234567">(555) 123-4567</a></li>
+            <li><a href="mailto:hello@cafearoma.com">hello@cafearoma.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Café Aroma. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#home">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky header shadow on scroll
+    const header = document.getElementById('site-header');
+    const onScroll = () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+
+    // Close mobile menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open menu');
+      });
+    });
+
+    // Close mobile menu on outside click
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target) && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open menu');
+      }
+    });
+
+    // Menu category filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        menuCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+
+    // Contact form (demo handler)
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('form-feedback');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      feedback.classList.remove('show');
+      feedback.style.background = '#EEF6EF';
+      feedback.style.color = '#3E6B4A';
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const subject = form.subject.value;
+      const message = form.message.value.trim();
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      if (!name || !email || !subject || !message) {
+        feedback.textContent = 'Please fill in all required fields.';
+        feedback.style.background = '#FBF1EF';
+        feedback.style.color = '#8A3B2E';
+        feedback.classList.add('show');
+        return;
+      }
+
+      if (!emailValid) {
+        feedback.textContent = 'Please enter a valid email address.';
+        feedback.style.background = '#FBF1EF';
+        feedback.style.color = '#8A3B2E';
+        feedback.classList.add('show');
+        return;
+      }
+
+      feedback.textContent = 'Thank you, ' + name.split(' ')[0] + '! Your message has been received. We\'ll get back to you soon.';
+      feedback.classList.add('show');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
