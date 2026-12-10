@@ -91,4 +91,27 @@ threading.Thread(target=scheduler_loop, daemon=True).start()
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
+    @app.route('/daily', methods=['GET'])
+def daily_trigger():
+    if request.args.get('key') != 'gate123':
+        return "Unauthorized", 403
+    try:
+        from fetcher import get_latest_news, get_youtube_updates
+        from brain import summarize
+        from whatsapp import send_whatsapp
+        import time
+        all_news = []
+        all_news += get_latest_news()
+        all_news += get_youtube_updates()
+        all_news = all_news[:5]
+        if not all_news:
+            send_whatsapp("Good Morning! No new GATE updates in last 24 hours. Keep revising!")
+            return "No news", 200
+        for item in all_news:
+            msg = summarize(item)
+            send_whatsapp(msg)
+            time.sleep(5)
+        return "Sent updates", 200
+    except Exception as e:
+        return f"Error: {e}", 500
     app.run(host="0.0.0.0", port=port)
