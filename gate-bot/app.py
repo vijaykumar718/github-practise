@@ -86,11 +86,8 @@ def receive_webhook():
 def daily_trigger():
     if request.args.get('key') != 'gate123':
         return "Unauthorized", 403
-    try:
-        daily_job()
-        return "Sent updates", 200
-    except Exception as e:
-        return f"Error: {e}", 500
+    threading.Thread(target=daily_job, daemon=True).start()
+    return "Started - check WhatsApp in 1 min", 200
 
 threading.Thread(target=scheduler_loop, daemon=True).start()
 
