@@ -4,3 +4,4 @@ feedparser
 google-generativeai
 schedule
 python-dotenv
+gunicorn

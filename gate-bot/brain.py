@@ -47,12 +47,18 @@ def summarize(news_item):
     }
 
 
-def answer_question(question):
+def answer_question(question, last_news=None):
     """Answer a user's question using the GATE Mentor persona."""
     if not question or not question.strip():
         return "Please ask a question and I'll help you prepare for GATE."
 
-    prompt = f"Student question: {question.strip()}"
+    context = ""
+    if last_news:
+        context = "Today's news sent earlier:\n"
+        for i, n in enumerate(last_news, 1):
+            context += f"{i}. {n.get('title')}: {n.get('summary')} Link: {n.get('link')}\n"
+        context += "\nIf user says 'explain 1st/2nd news' or 'what is that news', use this context to explain in detail.\n\n"
+    prompt = f"{context}Student question: {question.strip()}"
 
     try:
         response = client.models.generate_content(
