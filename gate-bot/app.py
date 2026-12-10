@@ -114,4 +114,4 @@ def daily_trigger():
         return "Sent updates", 200
     except Exception as e:
         return f"Error: {e}", 500
-    app.run(host="0.0.0.0", port=port)
+app.run(host="0.0.0.0", port=port)
